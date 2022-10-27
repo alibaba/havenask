@@ -1,0 +1,10 @@
+#!/usr/bin/env python
+
+import os
+import sys
+
+server = os.environ.get("REVIEW_SERVER_URL")
+username = os.environ.get("REVIEW_USERNAME")
+if not server or not username:
+    sys.exit("Set REVIEW_SERVER_URL and REVIEW_USERNAME")
+os.execv("./post-review", ["./post-review", "--server=" + server, "--username=" + username] + sys.argv[1:])
