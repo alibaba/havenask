@@ -75,8 +75,6 @@ def getSubdirs(abs_path_dir) :
 
 function_plugins = []
 
-# function_common = env.aDirs('common')
-
 for plugin_dir in getSubdirs(Dir('.').srcnode().abspath):
     if plugin_dir in ['docs','testlib','testdata', 'build', "runtime_testdata", "util"]:
         continue
