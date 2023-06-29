@@ -317,6 +317,7 @@ examples:
             self.startCmdTemplate += " --env localBizService=true"
         self.startCmdTemplate += " --env asyncInterExecutorType=simple"
         self.startCmdTemplate += " --env asyncIntraExecutorType=simple"
+        self.startCmdTemplate += " --env RS_ALLOW_RELOAD_BY_CONFIG=true"
         self.alogConfigPath = os.path.join(self.binaryPath, "usr/local/etc/ha3/ha3_alog.conf")
         self.searchCfg = os.path.join(self.binaryPath, "usr/local/etc/ha3/search_server.cfg")
         self.qrsCfg = os.path.join(self.binaryPath, "usr/local/etc/ha3/qrs_server.cfg")
@@ -1187,7 +1188,7 @@ examples:
                         "table_type" : tableType,
                         "index_root" : self.createRuntimedirLink(zoneDirName),
                         "config_path": self.createConfigLink(zoneDirName, 'table', tableName, self.offlineConfigPath),
-                        "total_partition_count":self.partitionCount,
+                        "total_partition_count":len(curTablePartitions),
                         "partitions": {
                         }
                     }
