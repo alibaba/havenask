@@ -1,0 +1,20 @@
+{
+    "service_desc" : {
+	"searcher" : {
+	    "name": "cm2",
+	    "type": "ST_CM2",
+	    "statusPath": "../role_proc/cm2.status",
+	    "configStr": {
+		"cm2_server_zookeeper_host": "198.18.104.215:2181,198.18.104.226:2181,198.18.104.227:2181",
+		"cm2_server_leader_path": "/cm_server_test",
+		"cm2_server_cluster_name": "cm2-cluster-c",
+		"signature": "sig2",
+		"tcpPort": 21009,
+		"httpPort": 20009,
+		"idc_type": 1,
+		"weight": 100,
+		"metaStr": 12
+	    }
+	}
+    }
+}
