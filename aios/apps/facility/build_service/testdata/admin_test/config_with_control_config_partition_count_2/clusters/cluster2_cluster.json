@@ -9,7 +9,8 @@
         "cluster_type" : "inc_with_realtime",
 	"builder_rule_config" : {
             "partition_count" : 2,
-            "build_parallel_num" : 3,
+            "build_parallel_num" : 2,
+            "inc_build_parallel_num" : 4,
             "merge_parallel_num" : 1,
             "map_reduce_ratio" : 1,
             "need_partition" : true

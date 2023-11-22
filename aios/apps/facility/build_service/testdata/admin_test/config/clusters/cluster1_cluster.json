@@ -14,7 +14,8 @@
             "map_reduce_ratio" : 1,
             "need_partition" : true
 	},
-        "keep_checkpoint_count" : 10
+        "keep_checkpoint_count" : 10,
+        "enable_fast_slow_queue" : true
     },
     "build_option_config" : {
         "sort_build" : true,
