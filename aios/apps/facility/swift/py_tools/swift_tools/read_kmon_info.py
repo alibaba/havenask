@@ -2,7 +2,7 @@ import urllib
 import time
 import sys
 import os
-import json
+import json_wrapper
 
 kmon_url = os.environ.get('SWIFT_KMON_QUERY_URL')
 metrics = ['swift.partition.read.request.readRequestQps', 'swift.partition.write.request.writeRequestQps','swift.partition.other.maxMsgId']
@@ -27,7 +27,7 @@ if __name__ == '__main__':
         f = urllib.urlopen(kmon_url, params)
         resStr = f.read()
         #print resStr
-        resJson = json.read(resStr)
+        resJson = json_wrapper.read(resStr)
         #print resJson
         for i in range(0,len(resJson)):
             metrics = resJson[i]['metric']
