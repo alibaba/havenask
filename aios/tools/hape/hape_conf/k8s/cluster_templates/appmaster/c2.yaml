@@ -333,12 +333,16 @@ spec:
               value: c2
             - name: APP_DIR
               value: /home/admin/c2
-          image: 'registry.cn-hangzhou.aliyuncs.com/havenask/kubeshard:v0.0.4'
+          image: '{{common.kubeShardImage}}'
           imagePullPolicy: Always
           lifecycle: {}
           name: c2
           resources:
             requests:
+              cpu: '2'
+              ephemeral-storage: 12Gi
+              memory: 4Gi
+            limits:
               cpu: '2'
               ephemeral-storage: 12Gi
               memory: 4Gi
@@ -360,6 +364,8 @@ spec:
       serviceAccount: c2-admin
       serviceAccountName: c2-admin
       terminationGracePeriodSeconds: 30
+      priority: 100
+      priorityClassName: hippo-priority-100
       volumes:
         - hostPath:
             path: /tmp/logs
@@ -429,12 +435,16 @@ spec:
               value: c2
             - name: APP_DIR
               value: /home/admin/c2
-          image: 'registry.cn-hangzhou.aliyuncs.com/havenask/kubeshard:v0.0.4'
+          image: '{{common.kubeShardImage}}'
           imagePullPolicy: Always
           lifecycle: {}
           name: c2
           resources:
             requests:
+              cpu: '2'
+              ephemeral-storage: 12Gi
+              memory: 4Gi
+            limits:
               cpu: '2'
               ephemeral-storage: 12Gi
               memory: 4Gi
@@ -456,6 +466,8 @@ spec:
       schedulerName: default-scheduler
       securityContext: {}
       terminationGracePeriodSeconds: 30
+      priority: 100
+      priorityClassName: hippo-priority-100
       volumes:
         - hostPath:
             path: /tmp/logs
